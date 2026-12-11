@@ -144,13 +144,13 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
 
         # External push (not from the motor, so not clipped and not delayed)
         d_force = disturbance.force_at(time[k]) if disturbance is not None else 0.0
+        u_total = u_applied + d_force
 
-        
         # Rail handling and advanced plant using generic RK4  
         
         x_ddot_free = plant(x_true, u_total, params)[1]
-        pressed = (x_true[0] >= x_max and x_ddot_free > 0) or \
-                  (x_true[0] <= -x_max and x_ddot_free < 0)
+        pressed = (x_true[0] >= x_max and x_true[1] >= 0 and x_ddot_free > 0) or \
+                  (x_true[0] <= -x_max and x_true[1] <= 0 and x_ddot_free < 0)
 
         if pressed:
             if contact_time is None:
