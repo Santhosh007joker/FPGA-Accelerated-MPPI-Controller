@@ -2,9 +2,24 @@ import numpy as np
 
 from cartpole import plant
 from integrator import rk4_step
+from collections import deque         //for delay
+
+class DelayLine:
+    """Returns the value pushed `d` calls ago (zeros until the line fills)."""
+    def __init__(self, d, fill=0.0):
+        if d < 0:
+            raise ValueError("delay_steps must be >= 0")
+        self.d = int(d)
+        self.buf = deque([fill] * self.d)
+
+    def push(self, u):
+        if self.d == 0:
+            return u
+        self.buf.append(u)
+        return self.buf.popleft()
 
 
-def simulate(x0, controller, params, duration, dt=0.005):
+def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
     """
     Closed-loop cart-pole simulation.
 
@@ -50,6 +65,9 @@ def simulate(x0, controller, params, duration, dt=0.005):
     # Reset controller
     controller.reset(states[0].copy())
 
+    # Create the delay belt (once per run)
+    delay = DelayLine(delay_steps)
+
     F_max = params["F_max"]
     x_max = params["x_max"]
 
@@ -66,19 +84,16 @@ def simulate(x0, controller, params, duration, dt=0.005):
         u = float(np.asarray(u))
 
         # Motor force saturation
-        u = np.clip(u, -F_max, F_max)
+        u_cmd = np.clip(u, -F_max, F_max)
 
-        # Log applied force
-        forces[k] = u
+        # Delay: the plant gets the command from d steps ago
+        u_applied = delay.push(u_cmd)
+
+        # Log what the plant actually received
+        forces[k] = u_applied
 
         # Advance plant using generic RK4
-        x_next = rk4_step(
-            plant,
-            y,
-            u,
-            params,
-            dt
-        )
+        x_next = rk4_step(plant, y, u_applied, params, dt)
 
         # Apply rail limits
         if x_next[0] > x_max:
