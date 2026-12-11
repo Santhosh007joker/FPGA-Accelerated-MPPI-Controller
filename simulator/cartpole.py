@@ -24,7 +24,8 @@ DEFAULT_PARAMS = {
     "bx": 0.1,
     "btheta": 0.005,
     "F_max": 10.0,
-    "x_max": 0.5
+    "x_max": 0.5,
+    "e_rail": 0.0
 }
 
 # state = [x, x_dot, theta, theta_dot]
@@ -58,3 +59,19 @@ def plant(state, force, params):
     ans = np.stack([x_dot, x_ddot, theta_dot, theta_ddot], axis = -1)
     
     return ans
+
+def plant_pinned(state, force, params):
+    
+    m = params["m"]
+    l = params["l"]
+    I = params["I"]
+    g = params["g"]
+    btheta = params["btheta"]
+    
+    J = I + m * l**2
+    theta = state[..., 2]
+    theta_dot = state[..., 3]
+    theta_ddot = (m * g * l * np.sin(theta) - btheta * theta_dot) / J
+    
+    zero = np.zeros_like(theta_dot)
+    return np.stack([zero, zero, theta_dot, theta_ddot], axis=-1)
