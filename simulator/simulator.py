@@ -1,6 +1,6 @@
 import numpy as np
 
-from cartpole import plant
+from cartpole import plant, plant_pinned
 from integrator import rk4_step
 from collections import deque         #for delay
 
@@ -113,6 +113,10 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
     # Creating sensor
     sensor = Sensor(params, dt)
 
+    # For Rail limits
+    e = params.get("e_rail", 0.0)
+    contact_time = None
+
     F_max = params["F_max"]
     x_max = params["x_max"]
 
@@ -141,17 +145,29 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
         # External push (not from the motor, so not clipped and not delayed)
         d_force = disturbance.force_at(time[k]) if disturbance is not None else 0.0
 
-        # Advance plant using generic RK4
-        x_next = rk4_step(plant, x_true, u_applied + d_force, params, dt)
+        
+        # Rail handling and advanced plant using generic RK4  
+        
+        x_ddot_free = plant(x_true, u_total, params)[1]
+        pressed = (x_true[0] >= x_max and x_ddot_free > 0) or \
+                  (x_true[0] <= -x_max and x_ddot_free < 0)
 
-        # Apply rail limits
-        if x_next[0] > x_max:
-            x_next[0] = x_max
+        if pressed:
+            if contact_time is None:
+                contact_time = time[k]
+            x_next = rk4_step(plant_pinned, x_true, u_total, params, dt)
+            x_next[0] = np.clip(x_next[0], -x_max, x_max)
             x_next[1] = 0.0
-
-        elif x_next[0] < -x_max:
-            x_next[0] = -x_max
-            x_next[1] = 0.0
+        else:
+            x_next = rk4_step(plant, x_true, u_total, params, dt)
+            if abs(x_next[0]) >= x_max:
+                J = params["I"] + params["m"] * params["l"]**2
+                x_hit = x_next[1]
+                x_next[3] += params["m"] * params["l"] * np.cos(x_next[2]) * (1 + e) * x_hit / J
+                x_next[0] = np.clip(x_next[0], -x_max, x_max)
+                x_next[1] = -e * x_hit
+                if contact_time is None:
+                    contact_time = time[k + 1]
 
         states[k + 1] = x_next
 
