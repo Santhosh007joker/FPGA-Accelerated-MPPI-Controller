@@ -2,7 +2,7 @@ import numpy as np
 
 from cartpole import plant
 from integrator import rk4_step
-from collections import deque         //for delay
+from collections import deque         #for delay
 
 class DelayLine:
     """Returns the value pushed `d` calls ago (zeros until the line fills)."""
