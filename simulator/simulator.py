@@ -117,6 +117,9 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
     e = params.get("e_rail", 0.0)
     contact_time = None
 
+    # For logging
+    raw_cmds = np.zeros(steps)
+
     F_max = params["F_max"]
     x_max = params["x_max"]
 
@@ -129,6 +132,9 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
 
         # Controller calculates desired force
         u = controller.act(y)
+
+        # Logging
+        raw_cmds[k] = u
 
         # Require a scalar force
         u = float(np.asarray(u))
@@ -171,4 +177,12 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
 
         states[k + 1] = x_next
 
-    return time, states, forces
+    sat_fraction = float(np.mean(np.abs(raw_cmds) > F_max))
+
+    info = {
+        "raw_cmds": raw_cmds,
+        "sat_fraction": sat_fraction,
+        "contact_time": contact_time,
+         }
+
+    return time, states, forces, info
