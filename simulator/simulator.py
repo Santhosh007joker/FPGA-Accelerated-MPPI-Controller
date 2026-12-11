@@ -18,6 +18,28 @@ class DelayLine:
         self.buf.append(u)
         return self.buf.popleft()
 
+class Sensor:
+    """Encoder quantisation + velocity estimated by finite difference."""
+    def __init__(self, params, dt):
+        self.dt = dt
+        self.th_res = 2 * np.pi / params.get("enc_cpr", 4000)   # rad per tick
+        self.x_res = params.get("enc_x_res", 1e-4)              # m per tick
+        self.prev = None
+
+    def reset(self):
+        self.prev = None
+
+    def measure(self, s):
+        x_q = np.round(s[0] / self.x_res) * self.x_res
+        th_q = np.round(s[2] / self.th_res) * self.th_res
+        if self.prev is None:
+            xd, thd = 0.0, 0.0
+        else:
+            xd = (x_q - self.prev[0]) / self.dt
+            thd = (th_q - self.prev[1]) / self.dt
+        self.prev = (x_q, th_q)
+        return np.array([x_q, xd, th_q, thd])
+
 
 def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
     """
@@ -68,14 +90,18 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
     # Create the delay belt (once per run)
     delay = DelayLine(delay_steps)
 
+    # Creating sensor
+    sensor = Sensor(params, dt)
+
     F_max = params["F_max"]
     x_max = params["x_max"]
 
     # Simulation loop
     for k in range(steps):
 
-        # Current observed state
-        y = states[k].copy()
+        # True state (used by the physics) and measured state (seen by the controller)
+        x_true = states[k].copy()
+        y = sensor.measure(x_true)
 
         # Controller calculates desired force
         u = controller.act(y)
@@ -93,7 +119,7 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
         forces[k] = u_applied
 
         # Advance plant using generic RK4
-        x_next = rk4_step(plant, y, u_applied, params, dt)
+        x_next = rk4_step(plant, x_true, u_applied, params, dt)
 
         # Apply rail limits
         if x_next[0] > x_max:
