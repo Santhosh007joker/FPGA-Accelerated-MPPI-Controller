@@ -40,8 +40,28 @@ class Sensor:
         self.prev = (x_q, th_q)
         return np.array([x_q, xd, th_q, thd])
 
+class Disturbance:
+    """A force pulse added to the cart: starts at t_push, lasts `width` seconds."""
+    def __init__(self, t_push=None, magnitude=0.0, width=0.05,
+                 random_sign=False, t_jitter=0.0, seed=0):
+        rng = np.random.default_rng(seed)
+        self.magnitude = magnitude
+        if random_sign:
+            self.magnitude *= rng.choice([-1.0, 1.0])
+        self.t_push = t_push
+        if t_push is not None and t_jitter > 0:
+            self.t_push += rng.uniform(-t_jitter, t_jitter)
+        self.width = width
 
-def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
+    def force_at(self, t):
+        if self.t_push is None:
+            return 0.0
+        if self.t_push <= t < self.t_push + self.width:
+            return self.magnitude
+        return 0.0
+
+
+def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturbance=None):
     """
     Closed-loop cart-pole simulation.
 
@@ -118,8 +138,11 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0):
         # Log what the plant actually received
         forces[k] = u_applied
 
+        # External push (not from the motor, so not clipped and not delayed)
+        d_force = disturbance.force_at(time[k]) if disturbance is not None else 0.0
+
         # Advance plant using generic RK4
-        x_next = rk4_step(plant, x_true, u_applied, params, dt)
+        x_next = rk4_step(plant, x_true, u_applied + d_force, params, dt)
 
         # Apply rail limits
         if x_next[0] > x_max:
