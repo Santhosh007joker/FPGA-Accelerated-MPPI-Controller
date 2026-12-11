@@ -20,18 +20,23 @@ class DelayLine:
 
 class Sensor:
     """Encoder quantisation + velocity estimated by finite difference."""
-    def __init__(self, params, dt):
+    def __init__(self, params, dt, rng=None):
         self.dt = dt
         self.th_res = 2 * np.pi / params.get("enc_cpr", 4000)   # rad per tick
         self.x_res = params.get("enc_x_res", 1e-4)              # m per tick
         self.prev = None
+        self.rng = rng if rng is not None else np.random.default_rng(0)
+        self.x_noise = params.get("enc_x_noise", 0.0)
+        self.th_noise = params.get("enc_th_noise", 0.0)
 
     def reset(self):
         self.prev = None
 
     def measure(self, s):
-        x_q = np.round(s[0] / self.x_res) * self.x_res
-        th_q = np.round(s[2] / self.th_res) * self.th_res
+        x_n = s[0] + (self.rng.normal(0.0, self.x_noise) if self.x_noise > 0 else 0.0)
+        th_n = s[2] + (self.rng.normal(0.0, self.th_noise) if self.th_noise > 0 else 0.0)
+        x_q = np.round(x_n / self.x_res) * self.x_res
+        th_q = np.round(th_n / self.th_res) * self.th_res
         if self.prev is None:
             xd, thd = 0.0, 0.0
         else:
@@ -61,7 +66,7 @@ class Disturbance:
         return 0.0
 
 
-def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturbance=None):
+def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturbance=None, seed=0):
     """
     Closed-loop cart-pole simulation.
 
@@ -110,8 +115,10 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
     # Create the delay belt (once per run)
     delay = DelayLine(delay_steps)
 
-    # Creating sensor
-    sensor = Sensor(params, dt)
+    # Sensor with rng
+    ss = np.random.SeedSequence(seed)
+    sensor_ss, dist_ss = ss.spawn(2)
+    sensor = Sensor(params, dt, rng=np.random.default_rng(sensor_ss))
 
     # For Rail limits
     e = params.get("e_rail", 0.0)
@@ -183,6 +190,7 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
         "raw_cmds": raw_cmds,
         "sat_fraction": sat_fraction,
         "contact_time": contact_time,
+        "seed": seed,
          }
 
     return time, states, forces, info
