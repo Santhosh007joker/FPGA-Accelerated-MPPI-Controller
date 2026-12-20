@@ -63,8 +63,8 @@ class LinearMPC:
     Decision variable z = [u_0..u_{N-1}, s_1..s_N]  (2N entries).
     """
 
-    def __init__(self, params, dt=0.005, N=60,
-                 Q=(1.0, 0.1, 50.0, 1.0), R=0.1, rho=1e4,
+    def __init__(self, params, dt=0.005, N=20,
+                 Q=(8.1796, 0.2, 100.0, 0.25), R=0.1, rho=1e4,
                  x_ref=0.0, qp_tol=1e-6, shift_warm_start=True):
         # ---- plant and limits (taken from the params dict, SI units) ----
         self.F_max = float(params["F_max"])
