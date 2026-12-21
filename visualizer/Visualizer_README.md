@@ -1,7 +1,7 @@
 # Cart-Pole Controllers Testing + Visualization
 
 ## Run all test cases
-```bash
+```
 python run_tests.py
 ```
 ## Run a single test case (eg :- small_tilt)
