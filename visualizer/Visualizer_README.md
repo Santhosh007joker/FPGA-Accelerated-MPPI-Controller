@@ -1,6 +1,6 @@
 # Cart-Pole Controllers Testing + Visualization
 
-## 1. Testing Testcases :
+## 1. Testing Testcases (run_tests.py) :
 ### Run all test cases :-
 ```bash
 python run_tests.py
@@ -11,7 +11,7 @@ python run_tests.py --case small_tilt
 ```
 Both show PASS/FAIL and saves the trajectories as CSV in the `logs` folder.
 
-## 2. Visualizing Testcases :
+## 2. Visualizing Testcases (test_visualization.py) :
 ### Visualize a single test case (e.g.:- small_tilt) :-
 ```bash
 python test_visualization.py small_tilt
