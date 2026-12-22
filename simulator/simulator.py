@@ -1,6 +1,6 @@
 import numpy as np
 
-from cartpole import plant, plant_pinned
+from cartpole import plant
 from integrator import rk4_step
 from collections import deque         #for delay
 
@@ -22,8 +22,8 @@ class Sensor:
     """Encoder quantisation + velocity estimated by finite difference."""
     def __init__(self, params, dt, rng=None):
         self.dt = dt
-        self.th_res = 2 * np.pi / params.get("enc_cpr", 4000)   # rad per tick
-        self.x_res = params.get("enc_x_res", 1e-4)              # m per tick
+        self.th_res = 2 * np.pi / params["enc_cpr"]                           # rad per tick
+        self.x_res = (2 * np.pi * params["pulley_r"]/ params["enc_x_cpr"])    # m per tick
         self.prev = None
         self.rng = rng if rng is not None else np.random.default_rng(0)
         self.x_noise = params.get("enc_x_noise", 0.0)
@@ -49,14 +49,24 @@ class Disturbance:
     """A force pulse added to the cart: starts at t_push, lasts `width` seconds."""
     def __init__(self, t_push=None, magnitude=0.0, width=0.05,
                  random_sign=False, t_jitter=0.0, seed=0):
-        rng = np.random.default_rng(seed)
-        self.magnitude = magnitude
-        if random_sign:
-            self.magnitude *= rng.choice([-1.0, 1.0])
         self.t_push = t_push
-        if t_push is not None and t_jitter > 0:
-            self.t_push += rng.uniform(-t_jitter, t_jitter)
+        self.magnitude = magnitude
         self.width = width
+        self.random_sign = random_sign
+        self.t_jitter = t_jitter
+
+    def sample(self, rng):
+
+        magnitude = self.magnitude
+        t_push = self.t_push
+
+        if self.random_sign:
+            magnitude *= rng.choice([-1.0, 1.0])
+
+        if t_push is not None and self.t_jitter > 0:
+            t_push += rng.uniform(-self.t_jitter, self.t_jitter)
+
+        return Disturbance(t_push, magnitude, self.width)
 
     def force_at(self, t):
         if self.t_push is None:
@@ -66,7 +76,9 @@ class Disturbance:
         return 0.0
 
 
-def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturbance=None, seed=0):
+def simulate(x0, controller, params, duration, dt=0.005,
+             delay_steps=0, disturbance=None, seed=0,
+             stop_on_rail=True):
     """
     Closed-loop cart-pole simulation.
 
@@ -119,19 +131,28 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
     ss = np.random.SeedSequence(seed)
     sensor_ss, dist_ss = ss.spawn(2)
     sensor = Sensor(params, dt, rng=np.random.default_rng(sensor_ss))
+    if disturbance is not None:
+        disturbance = disturbance.sample(np.random.default_rng(dist_ss))
 
-    # For Rail limits
-    e = params.get("e_rail", 0.0)
-    contact_time = None
-
-    # For logging
-    raw_cmds = np.zeros(steps)
-
+    # Physical limits
     F_max = params["F_max"]
     x_max = params["x_max"]
 
+    # Rail contact
+    contact_time = None
+
+    if abs(states[0, 0]) >= x_max:
+        contact_time = 0.0
+
+    # Logging
+    raw_cmds = np.zeros(steps)
+    completed_steps = 0
+
     # Simulation loop
     for k in range(steps):
+
+        if contact_time is not None:
+            break
 
         # True state (used by the physics) and measured state (seen by the controller)
         x_true = states[k].copy()
@@ -159,37 +180,34 @@ def simulate(x0, controller, params, duration, dt=0.005, delay_steps=0, disturba
         d_force = disturbance.force_at(time[k]) if disturbance is not None else 0.0
         u_total = u_applied + d_force
 
-        # Rail handling and advanced plant using generic RK4  
-        
-        x_ddot_free = plant(x_true, u_total, params)[1]
-        pressed = (x_true[0] >= x_max and x_true[1] >= 0 and x_ddot_free > 0) or \
-                  (x_true[0] <= -x_max and x_true[1] <= 0 and x_ddot_free < 0)
+        # Advance the system by one timestep
+        states[k + 1] = rk4_step(
+            plant, x_true, u_total, params, dt
+        )
 
-        if pressed:
-            if contact_time is None:
-                contact_time = time[k]
-            x_next = rk4_step(plant_pinned, x_true, u_total, params, dt)
-            x_next[0] = np.clip(x_next[0], -x_max, x_max)
-            x_next[1] = 0.0
-        else:
-            x_next = rk4_step(plant, x_true, u_total, params, dt)
-            if abs(x_next[0]) >= x_max:
-                J = params["I"] + params["m"] * params["l"]**2
-                x_hit = x_next[1]
-                x_next[3] += params["m"] * params["l"] * np.cos(x_next[2]) * (1 + e) * x_hit / J
-                x_next[0] = np.clip(x_next[0], -x_max, x_max)
-                x_next[1] = -e * x_hit
-                if contact_time is None:
-                    contact_time = time[k + 1]
+        completed_steps = k + 1
 
-        states[k + 1] = x_next
+        # Check rail contact
+        if abs(states[k + 1, 0]) >= x_max:
+            contact_time = time[k + 1]
+            break
 
-    sat_fraction = float(np.mean(np.abs(raw_cmds) > F_max))
+    # Retain only completed simulation data
+    time = time[:completed_steps + 1]
+    states = states[:completed_steps + 1]
+    forces = forces[:completed_steps]
+    raw_cmds = raw_cmds[:completed_steps]
+
+    if completed_steps > 0:
+        sat_fraction = float(np.mean(np.abs(raw_cmds) >= F_max))
+    else:
+        sat_fraction = 0.0
 
     info = {
         "raw_cmds": raw_cmds,
         "sat_fraction": sat_fraction,
         "contact_time": contact_time,
+        "failed_rail": contact_time is not None,
         "seed": seed,
          }
 

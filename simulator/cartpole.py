@@ -25,11 +25,37 @@ DEFAULT_PARAMS = {
     "btheta": 0.005,
     "F_max": 10.0,
     "x_max": 0.5,
-    "e_rail": 0.0
+    "pulley_r": 0.01,
+    "enc_cpr": 4000,
+    "enc_x_cpr": 4000,
 }
 
 # state = [x, x_dot, theta, theta_dot]
-# force -> scalar 
+# force -> scalar
+
+def perturb_params(params, rel, seed=0):
+
+    if not 0 <= rel < 1:
+        raise ValueError(
+            "rel must satisfy 0 <= rel < 1"
+        )
+
+    rng = np.random.default_rng(seed)
+
+    perturbed = params.copy()
+
+    keys = ["M", "m", "l", "I", "bx", "btheta"]
+
+    for key in keys:
+
+        factor = rng.uniform(
+            1 - rel,
+            1 + rel
+        )
+
+        perturbed[key] = params[key] * factor
+
+    return perturbed
 
 def plant(state, force, params):
     state = np.asarray(state, dtype=float)
@@ -59,19 +85,3 @@ def plant(state, force, params):
     ans = np.stack([x_dot, x_ddot, theta_dot, theta_ddot], axis = -1)
     
     return ans
-
-def plant_pinned(state, force, params):
-    
-    m = params["m"]
-    l = params["l"]
-    I = params["I"]
-    g = params["g"]
-    btheta = params["btheta"]
-    
-    J = I + m * l**2
-    theta = state[..., 2]
-    theta_dot = state[..., 3]
-    theta_ddot = (m * g * l * np.sin(theta) - btheta * theta_dot) / J
-    
-    zero = np.zeros_like(theta_dot)
-    return np.stack([zero, zero, theta_dot, theta_ddot], axis=-1)
