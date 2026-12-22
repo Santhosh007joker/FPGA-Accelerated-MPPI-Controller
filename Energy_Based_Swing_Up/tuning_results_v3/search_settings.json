@@ -1,0 +1,91 @@
+{
+  "candidate_budget": 60,
+  "seed": 2026122303,
+  "protocol": "Task B; 6 nominal + 6 corner at-rest starts, 10 s, 2 s final dwell",
+  "delay_margin": "contiguous all nominal starts; stop at first failed delay, tested only for primary ties",
+  "primary": "min nominal/corner successes",
+  "tie_break": "delay margin then mean successful angle-only time",
+  "bounds": {
+    "k_energy": [
+      1.5,
+      14.0
+    ],
+    "k_position": [
+      12.0,
+      90.0
+    ],
+    "k_velocity": [
+      0.6,
+      7.0
+    ],
+    "acceleration_max": [
+      3.5,
+      14.0
+    ],
+    "catch_angle": [
+      0.15,
+      0.5
+    ],
+    "catch_speed": [
+      1.4,
+      4.9
+    ],
+    "brake_accel": [
+      2.5,
+      10.0
+    ],
+    "rail_buffer": [
+      0.012,
+      0.07
+    ],
+    "guard_delay": [
+      0.012,
+      0.065
+    ],
+    "guard_response": [
+      0.025,
+      0.12
+    ],
+    "omega_alpha": [
+      0.25,
+      1.0
+    ],
+    "catch_rail_fraction": [
+      0.65,
+      0.98
+    ],
+    "R": [
+      0.025,
+      0.25
+    ]
+  },
+  "Q_bounds": [
+    [
+      10.0,
+      160.0
+    ],
+    [
+      0.5,
+      10.0
+    ],
+    [
+      100.0,
+      100.0
+    ],
+    [
+      0.75,
+      10.0
+    ]
+  ],
+  "source_sha256": {
+    "rail_aware_controller.py": "9d24705ceea29f145c1665335b820c03573299fbd3ee974763871354f0b32b62",
+    "tune_controllers_v3.py": "5108ef7a80cb95de579d7e747d95d23f29686178e977f25c74f56c88dfbc09ab",
+    "benchmark_controllers_v2.py": "52d668e268693fa9164981f71e0429b4818485fbb9f0e0995e479cbd22f4cb3d",
+    "simulator_stop_on_rail.py": "b739bb759ca246b3cefe0a9a3892213e6861efbc3ae6f7c0d6801d821903c17e",
+    "cartpole.py": "3748261993131e3b5b6b15485c36c30abf779bce7ca3fb65c18340cdbb5c186e",
+    "controllers.py": "ec2141df11aee9f31cae8e14b26452192e427e40fd0019829e01a9828b9e779c",
+    "integrator.py": "2491a6b2e095caa355a83f947ef2d3a959a7fcddd481424dcef0a5393b530049"
+  },
+  "test_run": false,
+  "corner_settings_provisional": true
+}

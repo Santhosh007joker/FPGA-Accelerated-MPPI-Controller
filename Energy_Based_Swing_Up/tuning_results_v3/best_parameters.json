@@ -1,0 +1,97 @@
+{
+  "selected": {
+    "Q": [
+      53.994962,
+      1.662142,
+      100.0,
+      2.560198
+    ],
+    "R": 0.087483,
+    "k_energy": 3.5326,
+    "k_position": 54.184228,
+    "k_velocity": 1.865014,
+    "acceleration_max": 5.476585,
+    "catch_angle": 0.28,
+    "catch_speed": 2.7,
+    "brake_accel": 5.0,
+    "rail_buffer": 0.035,
+    "guard_delay": 0.025,
+    "guard_response": 0.055,
+    "omega_alpha": 0.65,
+    "catch_rail_fraction": 0.86
+  },
+  "selected_candidate": "v3_004",
+  "training_summary": {
+    "candidate": "v3_004",
+    "config": {
+      "Q": [
+        53.994962,
+        1.662142,
+        100.0,
+        2.560198
+      ],
+      "R": 0.087483,
+      "k_energy": 3.5326,
+      "k_position": 54.184228,
+      "k_velocity": 1.865014,
+      "acceleration_max": 5.476585,
+      "catch_angle": 0.28,
+      "catch_speed": 2.7,
+      "brake_accel": 5.0,
+      "rail_buffer": 0.035,
+      "guard_delay": 0.025,
+      "guard_response": 0.055,
+      "omega_alpha": 0.65,
+      "catch_rail_fraction": 0.86
+    },
+    "nominal_successes": 4,
+    "corner_successes": 4,
+    "nominal_cases": 6,
+    "corner_cases": 6,
+    "primary_min_success_pct": 66.66666666666666,
+    "total_successes": 8,
+    "rail_contacts": 0,
+    "errors": 0,
+    "mean_successful_angle_time_s": 3.4106250000000005,
+    "mean_successful_settling_s": 3.7312499999999997,
+    "peak_cart_m": 0.3770985637126046,
+    "mean_rms_motor_force_N": 2.6747283800174357,
+    "mean_motor_saturation_pct": 1.1958333333333335,
+    "delay_margin_steps": -1
+  },
+  "baseline_v2": {
+    "candidate": "V2_fixed",
+    "config": {
+      "Q": [
+        53.994962,
+        1.662142,
+        100.0,
+        2.560198
+      ],
+      "R": 0.087483,
+      "k_energy": 3.5326,
+      "k_position": 54.184228,
+      "k_velocity": 1.865014,
+      "acceleration_max": 5.476585,
+      "catch_angle": 0.39738,
+      "catch_speed": 3.627307
+    },
+    "nominal_successes": 0,
+    "corner_successes": 0,
+    "nominal_cases": 6,
+    "corner_cases": 6,
+    "primary_min_success_pct": 0.0,
+    "total_successes": 0,
+    "rail_contacts": 12,
+    "errors": 0,
+    "mean_successful_angle_time_s": null,
+    "mean_successful_settling_s": null,
+    "peak_cart_m": 0.4,
+    "mean_rms_motor_force_N": 3.330403608406536,
+    "mean_motor_saturation_pct": 1.809394897318626,
+    "delay_margin_steps": -1
+  },
+  "budget": 60,
+  "final_test_run": false,
+  "delay_margin_note": "-1 = at least one nominal start fails even at 0 delay; 16 = at least 80 ms"
+}
