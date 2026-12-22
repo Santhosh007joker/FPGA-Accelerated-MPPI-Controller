@@ -1,0 +1,82 @@
+[
+  {
+    "start_id": "A_pilot_000",
+    "x0": [
+      -0.15,
+      0.0,
+      0.1,
+      0.0
+    ],
+    "included_in_corner": true
+  },
+  {
+    "start_id": "A_pilot_001",
+    "x0": [
+      0.15,
+      0.0,
+      0.1,
+      0.0
+    ],
+    "included_in_corner": true
+  },
+  {
+    "start_id": "A_pilot_002",
+    "x0": [
+      -0.15,
+      0.0,
+      -0.1,
+      0.0
+    ],
+    "included_in_corner": true
+  },
+  {
+    "start_id": "A_pilot_003",
+    "x0": [
+      0.15,
+      0.0,
+      -0.1,
+      0.0
+    ],
+    "included_in_corner": true
+  },
+  {
+    "start_id": "A_pilot_004",
+    "x0": [
+      -0.15,
+      0.0,
+      0.2,
+      0.0
+    ],
+    "included_in_corner": true
+  },
+  {
+    "start_id": "A_pilot_005",
+    "x0": [
+      0.15,
+      0.0,
+      0.2,
+      0.0
+    ],
+    "included_in_corner": false
+  },
+  {
+    "start_id": "A_pilot_006",
+    "x0": [
+      -0.15,
+      0.0,
+      -0.2,
+      0.0
+    ],
+    "included_in_corner": false
+  },
+  {
+    "start_id": "A_pilot_007",
+    "x0": [
+      0.15,
+      0.0,
+      -0.2,
+      0.0
+    ],
+    "included_in_corner": true
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "candidate_budget": 60,
+  "seed": 2026122304,
+  "nominal_cases": 8,
+  "screened_corner_cases": 6,
+  "Q_angle_fixed": 100,
+  "parameter_order": [
+    "Q_x",
+    "Q_v",
+    "Q_omega",
+    "R"
+  ],
+  "parameter_bounds": [
+    [
+      0.5,
+      180.0
+    ],
+    [
+      0.15,
+      15.0
+    ],
+    [
+      0.1,
+      15.0
+    ],
+    [
+      0.015,
+      1.5
+    ]
+  ],
+  "delay_target_steps": 9,
+  "saturation_limit_pct": 5,
+  "rank": "min regime success, contiguous delay gate, nominal saturation gate, mean full-state settling (failure=5s)",
+  "source_sha256": {
+    "tune_lqr.py": "2b1d7d5d2c3eb7bb5588addea19d390ff0f923923343c0c0456896a7952e8854",
+    "benchmark_controllers_v2.py": "52d668e268693fa9164981f71e0429b4818485fbb9f0e0995e479cbd22f4cb3d",
+    "simulator_stop_on_rail.py": "b739bb759ca246b3cefe0a9a3892213e6861efbc3ae6f7c0d6801d821903c17e",
+    "cartpole.py": "3748261993131e3b5b6b15485c36c30abf779bce7ca3fb65c18340cdbb5c186e",
+    "controllers.py": "ec2141df11aee9f31cae8e14b26452192e427e40fd0019829e01a9828b9e779c",
+    "integrator.py": "2491a6b2e095caa355a83f947ef2d3a959a7fcddd481424dcef0a5393b530049"
+  },
+  "independent_test_run": false
+}

@@ -1,0 +1,69 @@
+{
+  "selected": {
+    "Q": [
+      31.9603347,
+      0.8545407,
+      100.0,
+      0.8817808
+    ],
+    "R": 0.1838375
+  },
+  "selected_candidate": "lqr_049",
+  "training_summary": {
+    "candidate": "lqr_049",
+    "config": {
+      "Q": [
+        31.9603347,
+        0.8545407,
+        100.0,
+        0.8817808
+      ],
+      "R": 0.1838375
+    },
+    "nominal_successes": 8,
+    "corner_successes": 6,
+    "nominal_cases": 8,
+    "corner_cases": 6,
+    "primary_min_success_pct": 100.0,
+    "total_successes": 14,
+    "rail_contacts": 0,
+    "errors": 0,
+    "nominal_saturation_pct": 0.125,
+    "nominal_sat_ok": true,
+    "mean_settling_with_failure_penalty_s": 1.5439285714285715,
+    "mean_successful_settling_s": 1.5439285714285715,
+    "delay_gate_checked": true,
+    "delay_gate_pass": true,
+    "exact_delay_margin_steps": 9
+  },
+  "baseline": {
+    "candidate": "lqr_001",
+    "config": {
+      "Q": [
+        30.0,
+        2.0,
+        100.0,
+        3.0
+      ],
+      "R": 0.1
+    },
+    "nominal_successes": 8,
+    "corner_successes": 6,
+    "nominal_cases": 8,
+    "corner_cases": 6,
+    "primary_min_success_pct": 100.0,
+    "total_successes": 14,
+    "rail_contacts": 0,
+    "errors": 0,
+    "nominal_saturation_pct": 0.30000000000000004,
+    "nominal_sat_ok": true,
+    "mean_settling_with_failure_penalty_s": 1.530357142857143,
+    "mean_successful_settling_s": 1.530357142857143,
+    "delay_gate_checked": true,
+    "delay_gate_pass": false,
+    "exact_delay_margin_steps": 6
+  },
+  "budget": 60,
+  "final_test_run": false,
+  "delay_margin_note": "-1 means some nominal start fails at zero delay; 16 means at least 80ms"
+}

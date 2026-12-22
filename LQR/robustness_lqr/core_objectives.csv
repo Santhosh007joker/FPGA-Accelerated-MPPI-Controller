@@ -1,0 +1,3 @@
+controller,task,nominal_success_pct,corner_success_pct,min_success_pct,nominal_cases,corner_cases,nominal_mean_raw_at_limit_pct,nominal_mean_motor_at_limit_pct
+lqr,A,100.0,100.0,100.0,8,6,0.30000000000000004,0.30000000000000004
+tuned_lqr,A,100.0,100.0,100.0,8,6,0.125,0.125
