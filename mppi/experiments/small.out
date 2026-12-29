@@ -1,0 +1,7 @@
+  HOLD sig=0.3 temp=0.3               |th|max=0.04332 |x|max=0.08005 Fstd= 1.24 ESS=21
+  HOLD sig=0.3 temp=1.0               |th|max=0.03020 |x|max=0.04240 Fstd= 0.59 ESS=48
+  HOLD sig=0.8 temp=0.3               |th|max=0.06763 |x|max=0.05792 Fstd= 1.84 ESS=15
+  HOLD sig=2.5 temp=0.3               |th|max=0.11047 |x|max=0.10767 Fstd= 5.01 ESS=36
+
+sig=0.3 temp=0.3 terminal          0/3 |th|max=0.0513 |x|max=0.0942 Fstd=2.24 [26s]
+sig=0.8 temp=0.3 terminal          0/3 |th|max=0.0568 |x|max=0.2013 Fstd=2.58 [25s]

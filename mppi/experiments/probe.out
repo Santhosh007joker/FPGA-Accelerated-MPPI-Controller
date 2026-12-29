@@ -1,0 +1,6 @@
+Q(8,.3,100,.5)     R=0.1   [current]           nom 0/8  worst|th|=0.0834 worst|x|=0.2667 rail=0  [82s]
+Q(8,.3,100,.5)     R=0.01                      nom 0/8  worst|th|=0.0656 worst|x|=0.1919 rail=0  [79s]
+Q(50,2,1000,5)     R=0.01                      nom 0/8  worst|th|=0.0725 worst|x|=0.1781 rail=0  [73s]
+Q(50,2,1000,5)     R=0.001                     nom 0/8  worst|th|=0.0892 worst|x|=0.2212 rail=0  [73s]
+Q(200,5,2000,10)   R=0.005                     nom 0/8  worst|th|=0.0698 worst|x|=0.1818 rail=0  [73s]
+Q(200,5,4000,10)   R=0.001                     nom 0/8  worst|th|=0.0845 worst|x|=0.3459 rail=0  [75s]

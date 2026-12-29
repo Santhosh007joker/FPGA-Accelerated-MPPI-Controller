@@ -59,27 +59,43 @@ success rate under `tune_mppi.py` is still 0.
 
 ## Why it is not tuned yet
 
-The remaining gap is not a parameter choice. Started *exactly* at the target
-(x = 0, theta = 0, at rest), the controller cannot stay there: steady-state
-abs theta settles at 0.030–0.110 rad depending on the exploration noise, rising
-monotonically with it. Exploration noise is injected into the applied control,
-so it puts a floor under steady-state error, and reducing it far enough to clear
-the 0.02 rad box leaves too little exploration to recover from the
-theta0 = +-0.2 rad starts.
+Full experiment log with raw output: [`experiments/`](experiments/).
 
-Tried and rejected, all still 0 successes:
+**The failure is cart position, not pole angle.** At 1024 samples, 7 of the 8
+nominal starts hold `abs theta < 0.02` over the final second. Every one of them
+fails on position, at `abs x = 0.09–0.23` against a 0.05 m limit. The pole
+balances; the cart parks in the wrong place.
 
-- `noise_sigma` from 0.2 to 2.5, `temperature` from 0.1 to 300
-- moving-average smoothing of the plan (cuts force std to 0.66 N but the pole falls)
-- fine rollout grid (`plan_dt = dt`, `horizon = 150`) instead of the decimated one
-- an LQR terminal cost-to-go from the discrete Riccati solution, to cure horizon myopia
-- state-dependent annealing of `noise_sigma` (self-defeating: the noise sustains
-  the error that keeps the noise high)
+An earlier version of this file attributed the gap to a steady-state noise floor
+at the equilibrium. That was only half right, and the half that mattered was
+wrong. The floor is real and scales as predicted — started exactly at the target,
+`abs theta` falls 0.035 → 0.014 → 0.010 as samples go 128 → 512 → 2048, entering
+the box at 512 — but fixing it does not pass the protocol, because holding the
+target and *reaching* it are different problems.
 
-Closing the gap needs a design change rather than a sweep. The most promising
-options are a control-affine terminal controller that MPPI hands off to near the
-target, or sampling in a smoothed/coloured-noise basis so the applied force is
-not a per-tick random walk.
+Hypotheses tested since, each over the full screened start set, all still 0
+successes on at least one regime:
+
+- more samples (128 → 2048): fixes the hold, best on the real starts is 1 of 8
+- `Q_x` from 8 to 80 to 300, with matching `Q_xdot`
+- horizon 40 → 75, i.e. 0.8 s → 1.5 s of lookahead
+- correlated AR(1) exploration noise at beta = 0.85 / 0.95 / 0.98 — this makes
+  the command smooth (saturation falls to 0.00%) and still fails, which rules
+  out chatter as the cause
+- LQR cost-to-go from the discrete Riccati solution as a terminal cost, at
+  `P x1` and `P x10`, with and without coloured noise, at horizon 40 and 75
+- `noise_sigma` 0.2–2.5, `temperature` 0.1–300, fine rollout grid
+  (`plan_dt = dt`, `horizon = 150`), plan smoothing, annealed `noise_sigma`
+
+Hypotheses 4 and 5 were the two routes this file previously named as most
+promising. Both are now tested and rejected.
+
+What has *not* been tried is changing the architecture so that position
+regulation is not left to random search — handing off to the already-tuned LQR
+inside a neighbourhood of the target and using MPPI only outside it. That is a
+published construction (MPPI with an ancillary controller), but the final
+regulation would be LQR's, not MPPI's, and it must be reported that way rather
+than as a tuned MPPI.
 
 ## Tuning driver
 

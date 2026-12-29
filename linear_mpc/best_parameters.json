@@ -1,0 +1,36 @@
+{
+ "controller": "LinearMPC (OSQP)",
+ "params": {
+  "Q": [
+   11.6968,
+   0.2,
+   100.0,
+   0.0625
+  ],
+  "N": 20,
+  "rho": 10000.0,
+  "R": 0.1,
+  "dt": 0.005
+ },
+ "nominal": {
+  "x_max": 0.4,
+  "F_max": 10.0,
+  "delay": 1,
+  "push": 0.0
+ },
+ "corner": {
+  "x_max": 0.3,
+  "F_max": 6.0,
+  "delay": 3,
+  "push": 4.0
+ },
+ "delay_margin_steps": 9,
+ "meets_delay_requirement": true,
+ "candidates_evaluated": 60,
+ "stop_on_rail_in_simulator": true,
+ "test_set": "NOT RUN",
+ "file_hashes_sha256_12": {
+  "linear_mpc.py": "a3c2763df0bb",
+  "tune_mpc.py": "3cbef5705ad8"
+ }
+}

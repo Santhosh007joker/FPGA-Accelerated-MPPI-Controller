@@ -1,0 +1,10 @@
+cost spread at th=0.1: min=22.3 median=593457.9 max=2305017.7 std=437411.5
+-> effective sample count at lambda=1: 1.00 of 128
+   lambda=    10:   1.22 of 128
+   lambda=    30:   2.12 of 128
+   lambda=   100:   4.15 of 128
+   lambda=   300:   6.41 of 128
+temp=10 R=0.01 look=0.8            nom 0/8  worst|th|=0.0940 worst|x|=0.3093 rail=0 [64s]
+temp=30 R=0.01 look=0.8            nom 0/8  worst|th|=0.1106 worst|x|=0.1823 rail=0 [67s]
+temp=100 R=0.01 look=0.8           nom 0/8  worst|th|=0.1200 worst|x|=0.1991 rail=0 [67s]
+temp=300 R=0.01 look=0.8           nom 0/8  worst|th|=0.1419 worst|x|=0.2073 rail=0 [71s]

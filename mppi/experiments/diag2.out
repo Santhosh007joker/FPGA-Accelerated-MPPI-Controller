@@ -1,0 +1,10 @@
+per-start breakdown, s1024 sig1.0  (box: |th|<0.02 AND |x|<0.05 over last 1s)
+   start(x,th)    ok  tail|th|  tail|x|  peak|x|  rail
+(-0.15, 0.10) False    0.0131   0.1519   0.2271 False    x FAILS
+( 0.15, 0.10) False    0.0157   0.1844   0.3050 False    x FAILS
+(-0.15,-0.10) False    0.0143   0.2096   0.3011 False    x FAILS
+( 0.15,-0.10) False    0.0155   0.0919   0.2474 False    x FAILS
+(-0.15, 0.20) False    0.0386   0.2334   0.2596 False   th FAILS x FAILS
+( 0.15, 0.20) False    0.0154   0.1725   0.3980 False    x FAILS
+(-0.15,-0.20) False    0.0075   0.0928   0.3976 False    x FAILS
+( 0.15,-0.20) False    0.0172   0.0512   0.2446 False    x FAILS

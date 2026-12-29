@@ -1,0 +1,6 @@
+cases: nominal=8 corner=6
+cfg                                             nom    cor  rail   sat%    sec
+s512 sig0.5 H40 t1.0                           1/8    0/6      1   0.10    156
+s1024 sig0.5 H40 t1.0                          0/8    0/6      1   0.01    227
+s1024 sig1.0 H40 t1.0                          0/8    0/6      0   1.11    257
+s1024 sig0.8 H50 t1.0                          0/8    2/6      0   0.25    337

@@ -1,0 +1,7 @@
+  HOLD sig_min=0.05 gain=8.0              |th|max=0.09866 |x|max=0.10499 Fstd= 2.42 sig_end=2.833
+  HOLD sig_min=0.02 gain=8.0              |th|max=0.09381 |x|max=0.13977 Fstd= 2.75 sig_end=1.870
+  HOLD sig_min=0.05 gain=20.0             |th|max=0.07291 |x|max=0.06611 Fstd= 4.69 sig_end=3.000
+
+anneal sig_min=0.05 gain=8.0           0/4 |th|max=0.1191 |x|max=0.2253 Fstd=3.56 [32s]
+anneal sig_min=0.02 gain=8.0           0/4 |th|max=0.0830 |x|max=0.1702 Fstd=3.56 [33s]
+anneal sig_min=0.05 gain=20.0          0/4 |th|max=0.1008 |x|max=0.0935 Fstd=5.08 [33s]

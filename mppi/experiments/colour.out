@@ -1,0 +1,5 @@
+cfg                                            nom     cor  rail   sat%   sec
+beta=0.0   H75 sig1.0                      0/8     0/6      0   0.76   373
+beta=0.85  H75 sig1.0                      0/8     0/6      0   0.14   389
+beta=0.95  H75 sig1.0                      0/8     0/6      0   0.00   385
+beta=0.98  H75 sig1.0                      0/8     0/6      0   0.00   392

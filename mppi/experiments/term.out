@@ -1,0 +1,3 @@
+terminal-P temp=0.1                      0/3 |th|max=0.1163 |x|max=0.1113 Fstd=5.62 ESS=27 [23s]
+terminal-P temp=0.3                      0/3 |th|max=0.1553 |x|max=0.1361 Fstd=5.30 ESS=35 [24s]
+terminal-P temp=1.0                      0/3 |th|max=0.1056 |x|max=0.1143 Fstd=4.54 ESS=48 [25s]

@@ -1,0 +1,10 @@
+feasible-rollout fraction and effective sample count at th0=0.1, lookahead 0.8s:
+  sigma= 0.2: feasible=  0.0%  median_cost=  521315.3  ESS(l=1)=  1.0 ESS(l=10)=  1.0 ESS(l=100)=  1.0
+  sigma= 0.4: feasible=  0.0%  median_cost=  523568.9  ESS(l=1)=  1.0 ESS(l=10)=  1.0 ESS(l=100)=  1.0
+  sigma= 0.8: feasible=  0.8%  median_cost=  528525.6  ESS(l=1)=  1.0 ESS(l=10)=  1.0 ESS(l=100)=  1.0
+  sigma= 1.6: feasible=  7.0%  median_cost=  540128.8  ESS(l=1)=  1.0 ESS(l=10)=  1.0 ESS(l=100)=  1.4
+  sigma= 2.5: feasible=  9.4%  median_cost=  593457.9  ESS(l=1)=  1.0 ESS(l=10)=  1.2 ESS(l=100)=  4.2
+sigma=0.4 temp=1                         nom 0/8 worst|th|=0.0596 worst|x|=0.1792 rail=0 [66s]
+sigma=0.8 temp=1                         nom 0/8 worst|th|=0.0799 worst|x|=0.2705 rail=0 [69s]
+sigma=0.8 temp=10                        nom 0/8 worst|th|=0.0933 worst|x|=0.3065 rail=0 [68s]
+sigma=1.6 temp=10                        nom 0/8 worst|th|=0.0603 worst|x|=0.1712 rail=0 [64s]
